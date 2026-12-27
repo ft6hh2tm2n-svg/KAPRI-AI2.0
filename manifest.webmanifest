@@ -1,0 +1,9 @@
+{
+  "name": "K.A.P.R.I. Personal AI",
+  "short_name": "K.A.P.R.I.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e60038",
+  "theme_color": "#e60038",
+  "lang": "ru"
+}

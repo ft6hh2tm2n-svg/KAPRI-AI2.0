@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e60038">
+<link rel="manifest" href="manifest.webmanifest">
+<title>K.A.P.R.I.</title>
+<style>
+:root{color-scheme:dark;--red:#ed003d;--yellow:#ffe600;--green:#00dc68;--ink:#090711}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--red);color:#fff;font-family:Impact,"Arial Black",system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:9px 9px;mix-blend-mode:screen}
+main{width:min(100%,560px);margin:auto;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(28px,8vw,42px);line-height:.9;letter-spacing:-.06em;color:var(--yellow);text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink);transform:rotate(-3deg)}
+.tag{font:900 10px/1.2 system-ui,sans-serif;letter-spacing:.14em;color:var(--ink);background:var(--green);padding:8px 10px;border:3px solid var(--ink);transform:rotate(3deg)}
+.hero{position:relative;margin:28px auto 10px;width:min(88vw,390px);height:330px;display:grid;place-items:center}
+.burst{position:absolute;inset:8px;background:var(--yellow);clip-path:polygon(50% 0,60% 24%,85% 5%,76% 34%,100% 45%,75% 55%,95% 85%,62% 72%,50% 100%,38% 72%,5% 88%,25% 55%,0 42%,27% 32%,13% 8%,42% 25%);filter:drop-shadow(9px 10px 0 var(--ink))}
+.face{position:relative;width:190px;height:220px;background:var(--green);border:9px solid var(--ink);clip-path:polygon(12% 0,88% 0,100% 70%,72% 100%,28% 100%,0 70%);transform:rotate(-5deg);box-shadow:12px 12px 0 var(--ink)}
+.eye{position:absolute;top:65px;width:42px;height:42px;border-radius:50%;background:#fff;border:8px solid var(--ink);box-shadow:inset 0 0 0 5px #1769d2}
+.eye.left{left:28px}.eye.right{right:28px}
+.mouth{position:absolute;left:48px;top:127px;width:88px;height:49px;background:#fff;clip-path:polygon(0 0,100% 0,76% 100%,27% 100%);border:5px solid var(--ink)}
+.slash{position:absolute;width:18px;height:300px;background:var(--ink);transform:rotate(28deg);left:20px;top:-4px}
+.slash.two{left:auto;right:26px;top:32px;transform:rotate(48deg);height:250px;background:#080610}
+.status{font:900 13px system-ui,sans-serif;color:var(--ink);background:#fff;padding:9px 12px;border:3px solid var(--ink);text-align:center;max-width:90%;margin:5px auto 15px;box-shadow:5px 5px 0 var(--ink)}
+button{font:1000 17px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;border:4px solid var(--ink);border-radius:0;padding:17px 18px;color:var(--ink);background:var(--green);box-shadow:7px 7px 0 var(--ink);transform:skew(-2deg)}
+button:active{transform:translate(4px,4px) skew(-2deg);box-shadow:3px 3px 0 var(--ink)}
+#listen{width:100%;background:var(--yellow)}
+.hint{font:700 12px/1.45 system-ui,sans-serif;color:#fff;text-shadow:1px 2px var(--ink);text-align:center;margin:16px 0 20px}
+.log{width:100%;background:#fff;color:var(--ink);border:4px solid var(--ink);padding:14px;box-shadow:7px 7px 0 var(--ink)}
+.log h2{font:1000 12px system-ui,sans-serif;letter-spacing:.16em;margin:0 0 10px;color:var(--red)}
+.line{font:700 14px/1.5 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;min-height:42px}
+input{width:100%;margin-top:12px;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;padding:13px;font:700 15px system-ui,sans-serif}
+.send{width:100%;margin-top:9px;background:var(--red);color:#fff}
+.foot{font:900 10px system-ui,sans-serif;color:var(--ink);text-align:center;margin-top:auto;padding-top:25px;letter-spacing:.15em}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">K.A.P.R.I.</div><div class="tag">VOICE<br>UNIT 02</div></div>
+<div class="hero" aria-label="Абстрактный графический аватар Капри"><div class="burst"></div><div class="slash"></div><div class="slash two"></div><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div>
+<div class="status" id="status">СИСТЕМА ГОТОВА. ЖДУ КОМАНДУ.</div>
+<button id="listen">🎙 ГОВОРИТЬ С КАПРИ</button>
+<div class="hint">Голосовой ввод работает, пока страница открыта и микрофон разрешён. В фоне и при заблокированном экране сайт не может постоянно слушать.</div>
+<section class="log"><h2>/// КАНАЛ СВЯЗИ</h2><div class="line" id="transcript">Капри ожидает команду.</div><input id="command" placeholder="Напиши команду…"><button class="send" id="send">ОТПРАВИТЬ</button></section>
+<div class="foot">PERSONAL AI INTERFACE • PROTOTYPE 0.2</div>
+</main>
+<script>
+const statusEl=document.querySelector('#status'), transcript=document.querySelector('#transcript'), input=document.querySelector('#command');
+function speak(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=.96;speechSynthesis.speak(u)}
+function reply(t){transcript.textContent='ВЫ: '+t;let s=t.toLowerCase();let answer='Команду приняла. Пока доступны базовые демонстрационные действия. Дальше подключим настоящий ИИ и системные команды iOS.';
+if(s.includes('время'))answer='Сейчас '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'.';
+else if(s.includes('дата'))answer='Сегодня '+new Date().toLocaleDateString('ru-RU')+'.';
+else if(s.includes('youtube')){answer='Открываю YouTube.';window.location.href='https://www.youtube.com';}
+else if(s.includes('google')||s.includes('найди')){answer='Открываю поиск.';window.location.href='https://www.google.com';}
+else if(s.includes('привет'))answer='Капри на связи. Ну что, какую задачу разнесём первой?';
+transcript.textContent+='\\nКАПРИ: '+answer;speak(answer)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.querySelector('#listen').onclick=()=>{if(!SR){statusEl.textContent='РАСПОЗНАВАНИЕ НЕДОСТУПНО. ВВЕДИ КОМАНДУ ТЕКСТОМ.';return}
+let r=new SR();r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>statusEl.textContent='СЛУШАЮ…';r.onerror=e=>statusEl.textContent='ОШИБКА МИКРОФОНА: '+e.error;r.onend=()=>{if(statusEl.textContent==='СЛУШАЮ…')statusEl.textContent='ГОТОВА К СЛЕДУЮЩЕЙ КОМАНДЕ.'};r.onresult=e=>{statusEl.textContent='КОМАНДА РАСПОЗНАНА';reply(e.results[0][0].transcript)};r.start()};
+document.querySelector('#send').onclick=()=>{if(input.value.trim()){reply(input.value.trim());input.value=''}};
+input.addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('#send').click()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
